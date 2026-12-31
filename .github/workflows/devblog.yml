@@ -1,0 +1,155 @@
+name: Devblog public OUATAS
+'on':
+  workflow_dispatch:
+  release:
+    types: [published, edited]
+  push:
+    branches: [main]
+    paths:
+      - publications.sng
+      - .github/workflows/devblog.yml
+  schedule:
+    - cron: '17 */2 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: devblog-public
+  cancel-in-progress: false
+jobs:
+  devblog:
+    if: github.repository == 'Studio-Novae-Games/OUATAS-Releases'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Vérifier les signatures et synchroniser les billets publics du lanceur
+        env:
+          DEVBLOG_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          // Exporte uniquement les billets visibles du Devblog de la version publique.
+          import { createHash, createPublicKey, verify } from 'node:crypto';
+          import { writeFileSync } from 'node:fs';
+          import { strict as assert } from 'node:assert';
+          
+          const repo = 'Studio-Novae-Games/OUATAS-Releases';
+          const api = 'https://api.github.com/repos/' + repo;
+          const url = 'https://github.com/' + repo + '/releases/';
+          const headers = { 'User-Agent': 'OUATAS-Devblog', 'Accept': 'application/vnd.github+json' };
+          const key = createPublicKey({
+            key: Buffer.from('MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEcxS34c6aKn22WgsIkrJAMaRXOg7MFMbS8GXKpSKyAJ9Pb+vKHs3JlwCPfNlWKyR4rf0fZYrNiMXO4/GS6uJBaA==','base64'),
+            format: 'der', type: 'spki'
+          });
+          const hash = b => createHash('sha256').update(b).digest('hex');
+          const validVersion = v => typeof v === 'string' && /^\d{1,4}\.\d{1,4}\.\d{1,4}$/.test(v);
+          function signed(bytes,max) {
+            assert(bytes.length > 0 && bytes.length <= max, 'Taille de fichier inattendue');
+            const env = JSON.parse(bytes.toString('utf8'));
+            const payload = Buffer.from(env.Data,'base64');
+            assert(verify('sha256',payload,{key,dsaEncoding:'ieee-p1363'},Buffer.from(env.Signature,'base64')), 'Signature du studio invalide');
+            return JSON.parse(payload.toString('utf8'));
+          }
+          async function request(path, optional=false) {
+            const auth=process.env.GITHUB_ACTIONS==='true' ? {Authorization:'Bearer '+process.env.DEVBLOG_TOKEN} : {};
+            const res = await fetch(api+path,{headers:{...headers,...auth},redirect:'error',signal:AbortSignal.timeout(30000)});
+            if (optional && res.status===404) return null;
+            assert(res.ok,'Lecture GitHub impossible ('+res.status+')');
+            return res.json();
+          }
+          function asset(r) {
+            return r.assets.find(a=>a.name==='edition.sng' && a.state==='uploaded');
+          }
+          function visible(r) {
+            return !r.draft && !r.prerelease && /^novae-[0-9a-f]{24}$/.test(r.tag_name) &&
+                   Boolean(asset(r)) && Date.parse(r.published_at)<=Date.now();
+          }
+          async function catalogue(r) {
+            assert(visible(r),'Livraison non publique');
+            const link=url+'download/'+r.tag_name+'/edition.sng';
+            const res=await fetch(link,{signal:AbortSignal.timeout(60000)});
+            assert(res.ok,'Catalogue indisponible');
+            const bytes=Buffer.from(await res.arrayBuffer());
+            if (asset(r).digest) assert.equal('sha256:'+hash(bytes),asset(r).digest);
+            const c=signed(bytes,25000000);
+            assert(c.Format===1 && /^[0-9a-f]{24}$/.test(c.Current.Id) && validVersion(c.Current.Version) &&
+              validVersion(c.AppVersion) && c.Current.Id===c.News[0].Id && Date.parse(c.Current.Date)<=Date.now(),'Catalogue non reconnu');
+            return c;
+          }
+          function publicPosts(c,j,now) {
+            assert(j.Format==='SNG.journal.2' && j.Revision>0 && Array.isArray(j.Entries) && Array.isArray(j.Removed));
+            const posts=new Map();
+            for (const n of c.News) {
+              if (validVersion(n.Version)) {
+                const k='game-'+n.Version;
+                posts.set(k,{Key:k,Blog:true,Version:n.Version,Title:n.Title,Body:n.Notes,Date:n.Date});
+              }
+            }
+            for (const p of j.Entries) posts.set(p.Key,p);
+            for (const k of j.Removed) posts.delete(k);
+            return [...posts.values()].filter(p=>p.Blog===true && p.Version && validVersion(p.Version) &&
+              p.Version.localeCompare(c.Current.Version,'en',{numeric:true})<=0 && Date.parse(p.Date)<=now)
+              .sort((a,b)=>Date.parse(b.Date)-Date.parse(a.Date)||a.Key.localeCompare(b.Key))
+              .map(p=>{
+                assert(typeof p.Title==='string' && p.Title.length<=100 && typeof p.Body==='string' && p.Body.length<=5000);
+                return {id:p.Key,version:p.Version,date:p.Date,titre:p.Title,
+                  empreinte:hash(JSON.stringify([p.Version,p.Title,p.Body])),texte:p.Body};
+              });
+          }
+          async function build() {
+            const prior=await request('/contents/devblog.json?ref=main',true);
+            const old=prior?JSON.parse(Buffer.from(prior.content,'base64').toString('utf8')):null;
+            const latest=await request('/releases/latest');
+            const live=await catalogue(latest);
+            const journalFile=await request('/contents/publications.sng?ref=main');
+            const journal=signed(Buffer.from(journalFile.content,'base64'),665000);
+            assert(!old || (old.format===1 && old.revisionJournal<=journal.Revision),'Journal antérieur ou format inattendu');
+            const history=[];
+            const from=Date.parse('2026-12-30T15:59:29Z');
+            for(let page=1; ; page++){
+              assert(page<=100);
+              const rows=await request('/releases?per_page=100&page='+page);
+              for(const r of rows) {
+                if(!visible(r) || Date.parse(r.published_at)<from || Date.parse(r.published_at)>Date.parse(latest.published_at)) continue;
+                const previous=old?.livraisons?.find(b=>b.tag===r.tag_name && b.catalogue===asset(r).digest);
+                let version;
+                if (previous && validVersion(previous.version)) version=previous.version;
+                else {
+                  const c=latest.id===r.id?live:await catalogue(r);
+                  if ('novae-'+c.Current.Id!==r.tag_name) continue; // Lanceur seul
+                  version=c.Current.Version;
+                }
+                history.push({version,tag:r.tag_name,publication:r.published_at,catalogue:asset(r).digest});
+              }
+              if(rows.length<100) break;
+            }
+            const gameTag='novae-'+live.Current.Id;
+            history.sort((a,b)=>Date.parse(b.publication)-Date.parse(a.publication)||a.tag.localeCompare(b.tag));
+            assert(history.some(h=>h.tag===gameTag),'Livraison publique à reconfirmer');
+            const notes=publicPosts(live,journal,Date.now());
+            const feed={format:1,jeu:'Once Upon a Time a Stranger – The Video Game',version:live.Current.Version,
+              tag:gameTag,lanceur:live.AppVersion,revisionJournal:journal.Revision,livraisons:history,devblog:notes};
+            const text=JSON.stringify(feed,null,2)+'\n';
+            assert(Buffer.byteLength(text)<950000,'Scinder les archives avant diffusion');
+            if (process.env.GITHUB_ACTIONS!=='true') {
+              writeFileSync('devblog-test.json',text,'utf8');
+              console.log('Contrôle local',feed.version,history.length,notes.length,hash(text));
+              return;
+            }
+            if (prior && Buffer.from(prior.content,'base64').equals(Buffer.from(text))) {
+              console.log('Devblog déjà à jour.');
+              return;
+            }
+            assert(process.env.GITHUB_REPOSITORY===repo && process.env.DEVBLOG_TOKEN);
+            assert((await request('/releases/latest')).id===latest.id &&
+              (await request('/contents/publications.sng?ref=main')).sha===journalFile.sha,'Nouvelle publication en cours');
+            const put=await fetch(api+'/contents/devblog.json',{
+              method:'PUT',redirect:'error',signal:AbortSignal.timeout(30000),
+              headers:{...headers,'Content-Type':'application/json',Authorization:'Bearer '+process.env.DEVBLOG_TOKEN},
+              body:JSON.stringify({branch:'main',message:'Actualiser le Devblog public de OUATAS '+feed.version,
+                content:Buffer.from(text).toString('base64'),sha:prior?.sha})
+            });
+            assert(put.ok,'Écriture GitHub impossible ('+put.status+')');
+            console.log('Devblog actualisé',feed.version,history.length,notes.length);
+          }
+          await build();
+          JS
