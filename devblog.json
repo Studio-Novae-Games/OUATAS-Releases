@@ -1,11 +1,17 @@
 {
   "format": 1,
   "jeu": "Once Upon a Time a Stranger – The Video Game",
-  "version": "1.1.3",
-  "tag": "novae-0f6d5ff27b70feb9b5e12ae8",
+  "version": "1.1.4",
+  "tag": "novae-821d1484671c1177ce4b803f",
   "lanceur": "1.4.0",
   "revisionJournal": 5,
   "livraisons": [
+    {
+      "version": "1.1.4",
+      "tag": "novae-821d1484671c1177ce4b803f",
+      "publication": "2027-01-02T05:46:54Z",
+      "catalogue": "sha256:e36e2bb6063630fa3bea635f4a15708406a520492e104db3092100eb9ced0302"
+    },
     {
       "version": "1.1.3",
       "tag": "novae-0f6d5ff27b70feb9b5e12ae8",
@@ -20,6 +26,14 @@
     }
   ],
   "devblog": [
+    {
+      "id": "game-1.1.4",
+      "version": "1.1.4",
+      "date": "2027-01-02T05:45:38.9052748Z",
+      "titre": "Les Échos de Shuïah",
+      "empreinte": "f62a7fb2ce662e8d1a048f929bfdd4a11fb707c81bddb1bf7471674ce0116a32",
+      "texte": "« Sept clous sur la toile, sept étoiles au nord. Mon père appelait ça la Barque du Passeur. » — L’aubergiste de Shuïah\n\nÀ la nuit tombée, faites halte près d’un point d’eau. Regardez sous l’auvent, puis levez les yeux vers le nord. Par temps clair, deux étoiles dorées vous aideront à retrouver dans le ciel la barque gravée dans le cuivre.\n\n◆ Un détour sur la route\n\nAvec la Bêta 1.1.4, un même chemin peut vous raconter deux histoires. Dans Échap → Échos de Shuïah → Sur la route, vous trouverez six événements à la fois, renouvelés toutes les trente minutes sur dix-sept sites. Chacun des huit récits a deux dénouements. Après votre choix, prenez le temps d’écouter les habitants.\n\nAux trente-six haltes, Linn et Tao jouent à la balle, les voyageurs s’abritent quand il pleut et les aubergistes ont leurs histoires du matin et du soir. Dans les bourgs et les capitales, de petits messagers à plumes veillent sur le courrier.\n\n◆ Sept empreintes à reconnaître\n\nDu Cerf des premières lueurs au Chevalier sans visage, sept espèces ont pris leurs quartiers en Shuïah. Ciblez une créature pour l’observer dans le Bestiaire. Il faudra encore la vaincre pour inscrire votre première victoire.\n\nLes cinq classes affinent leur style aux niveaux 10, 30 et 50. Un Guerrier peut riposter avec Brise-garde après un coup reçu. Un Voleur peut placer Couture d’ombre dans le dos de sa cible ou profiter du poison. La tabulation privilégie les adversaires déjà engagés et vous pouvez préparer le geste suivant un peu plus tôt.\n\n◆ Ce que l’on emporte\n\nGardez jusqu’à huit épingles sur la carte de chaque héros et suivez trois objectifs secondaires en plus du principal. Essayez une pièce à l’hôtel des ventes, comparez les prix des quatre capitales et composez vos ensembles. Au rang 2, les artisans peuvent se spécialiser. Quatre broderies se fabriquent à l’atelier. Deux autres motifs se gagnent au Conseil et à la chasse.\n\nDans Disposition → Confort, réglez les contrastes, les textes de combat, les icônes et les animations. L’accueil, les insignes de classe et les quatre feuillets du chargement ont aussi été redessinés.\n\n◆ Quand le roi vous confie la parole\n\nAu niveau 60, après le couronnement, rejoignez la galerie est de Crimän. À la table des archives, six pétitions attendent la Main du Roi. Qui paiera la traversée du bac ? Revenez au village après avoir tranché. Quelqu’un aura peut-être quelque chose à vous dire.\n\nSept grandes chasses quotidiennes et deux passes d’armes hebdomadaires vous attendent également. Les titres et les robes de monture Amande et Noctule garderont la trace de vos exploits. Et si les premiers pas de Victor vous manquent, retrouvez les sept Mémoires au fil des chapitres, en musique.\n\n◆ D’une rive à l’autre\n\nSuivez les filets de jade jusqu’au bassin de Sylverive, cherchez l’ambre dans le bois de Lumécrin ou les braises dans la pierre de Vesperive. À Crinäé, les jasmins jalonnent l’avenue du roi. Dans les profondeurs, les couronnes des salles de combat tournent en sens inverse.\n\nNous avons aussi repris la préparation du monde au démarrage et le chargement des décors sur les longs trajets avec Brume, en conservant la qualité de vos réglages.\n\nMerci de faire vivre Shuïah avec nous. Quelle décision vous a fait hésiter le plus longtemps ? Racontez-nous votre voyage à contactass.studionovae@gmail.com\n\nStudio Novaé Games"
+    },
     {
       "id": "game-1.1.3",
       "version": "1.1.3",
