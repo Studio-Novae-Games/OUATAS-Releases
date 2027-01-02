@@ -1,11 +1,17 @@
 {
   "format": 1,
   "jeu": "Once Upon a Time a Stranger – The Video Game",
-  "version": "1.1.2",
-  "tag": "novae-6d89c0aeb4771aeb6dcd499d",
+  "version": "1.1.3",
+  "tag": "novae-0f6d5ff27b70feb9b5e12ae8",
   "lanceur": "1.4.0",
   "revisionJournal": 5,
   "livraisons": [
+    {
+      "version": "1.1.3",
+      "tag": "novae-0f6d5ff27b70feb9b5e12ae8",
+      "publication": "2027-01-02T04:00:33Z",
+      "catalogue": "sha256:286ba5a3db0906aab0d881f2acdac834e421ddda58d360e0d8d93220401940ad"
+    },
     {
       "version": "1.1.2",
       "tag": "novae-6d89c0aeb4771aeb6dcd499d",
@@ -14,6 +20,14 @@
     }
   ],
   "devblog": [
+    {
+      "id": "game-1.1.3",
+      "version": "1.1.3",
+      "date": "2027-01-02T03:59:28.2158969Z",
+      "titre": "Au rythme de Shuïah",
+      "empreinte": "9cbd0a4e86bd9b377deff4ec3127fff4f6a5a837b32c94001e2860a1738f27be",
+      "texte": "« On m’a demandé un vitrail où la lune serait toujours pleine. » — Janot\n\nDans les Jardins de Verre-Lune, rejoignez Laure et Janot au feu des Plombs d’Argent. Quand Laure demandera à Janot s’il a accepté, restez pour la réponse.\n\n◆ Une place au coin du feu\n\nDix-huit villages et dix-huit campements s’ajoutent aux douze haltes de Shuïah. Ouvrez la carte avec M, puis choisissez Haltes.\n\nHors combat, écoutez un de ces nouveaux récits en entier pour récupérer jusqu’à 20 % de vos PV maximum, une fois toutes les trois minutes.\n\n◆ Quatre secondes pour enchaîner\n\nChaque classe apprend deux nouvelles techniques. Celle du niveau 8 marque un ennemi pendant quatre secondes. Au niveau 24, vous apprenez la seconde. Quand l’étoile dorée apparaît, lancez-la sur la même cible pour infliger 35 % de dégâts supplémentaires et profiter du bonus de votre classe.\n\nGuerrier · Faille de braise → Battement du fer. Deux secondes de garde.\nArcaniste · Éclat polaire → Confluence. Dix points d’énergie rendus.\nVoleur · Tranchant de soie → Lune fendue. Le coup gagne encore en puissance sous 35 % de vie adverse.\nPaladin · Glas de l’aube → Grâce des lys. Vous récupérez 9 % de vos PV maximum.\nInvocateur · Épine du songe → Pacte du loup. Votre familier frappe aussitôt.\n\nChaque technique a cinq rangs. L’attaque automatique progresse du rang I au rang VIII aux niveaux 1, 5, 10, 20, 30, 40, 50 et 60. Suivez la jauge turquoise pour glisser un sort entre deux frappes.\n\nLes monstres errants ordinaires ont 4 % de PV en moins. La Cloche du passeur et le Contrechant gagnent en armure et en vitalité.\n\n◆ Deux cases de plus\n\nOuvrez le Grimoire des chemins avec L ou cliquez au centre de la barre. Hors combat, comparez le coût des rangs appris et glissez celui de votre choix sur l’une des huit cases. Les rangs d’un même sort partagent leur recharge.\n\nVoyage, Donjon et Défi gardent vos six premières cases. Glissez aussi Esquive, Rupture, Riposte ou Accord sur la barre.\n\nDouble-cliquez sur un ennemi à portée pour lancer l’attaque automatique. Si des adversaires se superposent, Maj + clic passe de l’un à l’autre. Sur le sol libre, le même geste arrête l’attaque et libère la cible.\n\nF1 ouvre les Commandes. Choisissez jusqu’à trois raccourcis par action. Déplacez vos fenêtres depuis Échap → Interface. Faites glisser la carte et zoomez à la molette.\n\n◆ Les quatre hôtels des ventes\n\nÀ Sylverive, Vesperive, Lumécrin et Crinäé, repérez la balance dorée. Les caravanes renouvellent stocks et prix toutes les demi-heures.\n\nIl vous manque un ingrédient ? Décochez « En vente ici » pour trouver qui le propose. Comparez les équipements et achetez sur place à prix fixe.\n\n◆ Le carnet de Victor\n\nDeux flèches sur un dessin. Laquelle suivre ? Dans seize enquêtes, le troisième indice vous invite à donner votre avis. Si vous faites fausse route, Victor rouvre son carnet avec vous.\n\nDans quatorze missions, une seconde pression sur E dans la zone dorée accélère le soin ou la réparation. Dans huit rites, appuyez sur E à la lueur dorée pour reprendre des forces. Vous pouvez aussi laisser la jauge se remplir. Lors de neuf défenses, guettez le cercle au sol. Restez près du foyer ou écartez-vous de la foudre.\n\n◆ De retour à Aulnepont\n\nLevez les yeux vers les trois vieux arbres, puis traversez le gué. De fines ondes suivent vos pas. Khino s’anime dès le prologue. Nous avons aussi repris les sous-titres, les ornements des capitales et les finitions de vos armes.\n\nLe relief de la carte et une partie du monde sont préparés à l’avance pour alléger le chargement. À cheval, le jeu évite des calculs répétés. Nous avons aussi corrigé des raccourcis, la récupération de sauvegardes et la revente accidentelle du Contrechant.\n\nRetrouvez le détail dans Version.txt, dans le dossier du jeu.\n\nMerci de faire vivre Shuïah avec nous. Quelle halte avez-vous préférée ? Écrivez-nous à contactass.studionovae@gmail.com\n\nStudio Novaé Games"
+    },
     {
       "id": "game-1.1.2",
       "version": "1.1.2",
